@@ -145,8 +145,17 @@
 
 	/* ---------- Text size ---------- */
 
+	/** localStorage can throw (blocked storage, some private modes): the text size is then simply not kept. */
+	function stored(change) {
+		try {
+			return change(localStorage);
+		} catch {
+			return null;
+		}
+	}
+
 	function fontScale() {
-		const v = parseFloat(localStorage.getItem(FONT_KEY) || '1');
+		const v = parseFloat(stored((s) => s.getItem(FONT_KEY)) || '1');
 		return Number.isFinite(v) ? v : 1;
 	}
 
@@ -156,11 +165,11 @@
 		if (s === 1) {
 			root.style.removeProperty('--hi-keys-font');
 			root.classList.remove('hi-keys-font');
-			localStorage.removeItem(FONT_KEY);
+			stored((s) => s.removeItem(FONT_KEY));
 		} else {
 			root.style.setProperty('--hi-keys-font', String(s));
 			root.classList.add('hi-keys-font');
-			localStorage.setItem(FONT_KEY, String(s));
+			stored((st) => st.setItem(FONT_KEY, String(s)));
 		}
 		if (announce) {
 			toast(tr('font').replace('%d', Math.round(s * 100) + ' %'));
@@ -707,7 +716,7 @@
 	window.addEventListener('keydown', onKey, true);
 
 	function init() {
-		if (localStorage.getItem(FONT_KEY)) {
+		if (stored((s) => s.getItem(FONT_KEY))) {
 			applyFont(fontScale(), false);
 		}
 	}
