@@ -70,7 +70,8 @@
 	function openOriginal() {
 		const cur = current();
 		const link = cur && cur.querySelector('a.go_website, .flux_header .title a[href^="http"]');
-		if (!link || !link.href) {
+		// Web addresses only: a feed could give a "javascript:" or "data:" link.
+		if (!link || !/^https?:\/\//i.test(link.href)) {
 			return;
 		}
 		window.open(link.href, '_blank', 'noopener,noreferrer');
