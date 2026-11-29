@@ -1,0 +1,65 @@
+<?php
+declare(strict_types=1);
+/** @var HiKeysExtension $this */
+
+$e = static fn (string $s): string => htmlspecialchars($s, ENT_QUOTES, 'UTF-8');
+$t = static fn (string $key): string => _t('ext.hi_keys.conf.' . $key);
+$arrows = $this->arrowMode();
+?>
+<form class="hi-keys-conf" action="<?= _url('extension', 'configure', 'e', urlencode($this->getName())) ?>" method="post">
+	<input type="hidden" name="_csrf" value="<?= FreshRSS_Auth::csrfToken() ?>" />
+
+	<p class="help"><?= $e($t('intro')) ?></p>
+
+	<div class="form-group">
+		<label class="group-name" for="hi_keys_arrows"><?= $e($t('arrows')) ?></label>
+		<div class="group-controls">
+			<select name="arrows" id="hi_keys_arrows">
+				<?php foreach (HiKeysExtension::ARROW_MODES as $mode) { ?>
+				<option value="<?= $mode ?>"<?= $mode === $arrows ? ' selected="selected"' : '' ?>><?= $e($t('arrows_' . $mode)) ?></option>
+				<?php } ?>
+			</select>
+			<p class="help"><?= $e($t('arrows_help')) ?></p>
+		</div>
+	</div>
+
+	<div class="form-group">
+		<div class="group-controls">
+			<label class="checkbox" for="hi_keys_space">
+				<input type="checkbox" name="space_feed" id="hi_keys_space" value="1"<?= $this->spaceNextFeed() ? ' checked="checked"' : '' ?> />
+				<?= $e($t('space_feed')) ?>
+			</label>
+		</div>
+	</div>
+
+	<div class="form-group form-actions">
+		<div class="group-controls">
+			<button type="submit" class="btn btn-important"><?= $e($t('save')) ?></button>
+		</div>
+	</div>
+
+	<h2><?= $e($t('table')) ?></h2>
+	<p class="help"><?= $e($t('table_help')) ?></p>
+	<div class="hi-keys-groups">
+		<?php foreach ($this->shortcutTable() as $group) { ?>
+		<section class="hi-keys-group">
+			<h3><?= $e($group['title']) ?></h3>
+			<table class="hi-keys-table">
+				<?php foreach ($group['rows'] as $row) { ?>
+				<tr>
+					<td class="hi-keys-combo"><?php
+						$combos = [];
+						foreach ($row['keys'] as $combo) {
+							$glue = $row['seq'] ? ' ' . $e(_t('ext.hi_keys.js.then')) . ' ' : ' + ';
+							$combos[] = implode($glue, array_map(static fn (string $key): string => '<kbd>' . $e($key) . '</kbd>', $combo));
+						}
+						echo implode(' <span class="hi-keys-or">' . $e(_t('ext.hi_keys.js.or')) . '</span> ', $combos);
+					?></td>
+					<td><?= $e($row['label']) ?></td>
+				</tr>
+				<?php } ?>
+			</table>
+		</section>
+		<?php } ?>
+	</div>
+</form>

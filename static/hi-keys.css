@@ -1,0 +1,197 @@
+/* hi-keys: text size, sidebar highlight, help panel, quick access, toast */
+
+html.hi-keys-font .flux .flux_content .content {
+	font-size: calc(var(--hi-keys-font, 1) * 100%);
+}
+
+#sidebar .hi-keys-hl > .tree-folder-title,
+#sidebar .hi-keys-hl > .item-title {
+	outline: 2px solid var(--hi-keys-accent, #0062be);
+	outline-offset: -2px;
+	border-radius: 3px;
+}
+
+/* Panels */
+.hi-keys-overlay {
+	position: fixed;
+	inset: 0;
+	z-index: 10000;
+	display: flex;
+	align-items: flex-start;
+	justify-content: center;
+	padding: 6vh 1em 1em;
+	background: rgba(0, 0, 0, 0.45);
+}
+
+.hi-keys-box {
+	box-sizing: border-box;
+	width: 100%;
+	max-width: 62em;
+	max-height: 88vh;
+	overflow: auto;
+	padding: 1em 1.25em 1.25em;
+	border-radius: 8px;
+	background: var(--background-color-light, #fff);
+	color: var(--font-color-dark, inherit);
+	box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
+}
+
+.hi-keys-quick .hi-keys-box {
+	max-width: 34em;
+}
+
+.hi-keys-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1em;
+	margin-bottom: 0.5em;
+}
+
+.hi-keys-head h2 {
+	margin: 0;
+	font-size: 1.2em;
+}
+
+.hi-keys-x {
+	padding: 0 0.4em;
+	border: 0;
+	background: none;
+	color: inherit;
+	font-size: 1.6em;
+	line-height: 1;
+	cursor: pointer;
+}
+
+/* Shortcut table (help panel and settings page) */
+.hi-keys-groups {
+	columns: 2 26em;
+	column-gap: 2em;
+}
+
+.hi-keys-group {
+	break-inside: avoid;
+	margin-bottom: 1em;
+}
+
+.hi-keys-group h3 {
+	margin: 0.4em 0;
+	font-size: 1em;
+	opacity: 0.75;
+}
+
+.hi-keys-table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 0.9em;
+}
+
+.hi-keys-table td {
+	padding: 0.25em 0.4em;
+	border-bottom: 1px solid rgba(128, 128, 128, 0.2);
+	vertical-align: top;
+}
+
+.hi-keys-table .hi-keys-combo {
+	width: 45%;
+	white-space: nowrap;
+}
+
+.hi-keys-or {
+	opacity: 0.6;
+	font-size: 0.85em;
+}
+
+.hi-keys-overlay kbd,
+.hi-keys-conf kbd {
+	display: inline-block;
+	min-width: 1.4em;
+	padding: 0.05em 0.4em;
+	border: 1px solid rgba(128, 128, 128, 0.5);
+	border-bottom-width: 2px;
+	border-radius: 4px;
+	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	font-size: 0.85em;
+	text-align: center;
+}
+
+.hi-keys-note {
+	margin: 0.5em 0 0;
+	font-size: 0.85em;
+	opacity: 0.75;
+}
+
+/* Quick access */
+.hi-keys-input {
+	box-sizing: border-box;
+	width: 100%;
+	margin-bottom: 0.5em;
+}
+
+.hi-keys-list {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	max-height: 60vh;
+	overflow: auto;
+}
+
+.hi-keys-list li {
+	display: flex;
+	align-items: baseline;
+	gap: 0.6em;
+	padding: 0.35em 0.6em;
+	border-radius: 4px;
+	cursor: pointer;
+}
+
+.hi-keys-list li.sel {
+	background: var(--hi-keys-accent, #0062be);
+	color: #fff;
+}
+
+.hi-keys-list .hi-keys-name {
+	flex: 1;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.hi-keys-list .hi-keys-in,
+.hi-keys-list .hi-keys-count {
+	font-size: 0.85em;
+	opacity: 0.7;
+	white-space: nowrap;
+}
+
+.hi-keys-list .hi-keys-empty {
+	cursor: default;
+	opacity: 0.7;
+}
+
+/* Toast */
+#hi-keys-toast {
+	position: fixed;
+	left: 50%;
+	bottom: 2em;
+	z-index: 10001;
+	padding: 0.45em 0.9em;
+	border-radius: 6px;
+	background: rgba(30, 30, 30, 0.9);
+	color: #fff;
+	font-size: 0.9em;
+	opacity: 0;
+	pointer-events: none;
+	transform: translateX(-50%);
+	transition: opacity 0.15s;
+}
+
+#hi-keys-toast.show {
+	opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	#hi-keys-toast {
+		transition: none;
+	}
+}
